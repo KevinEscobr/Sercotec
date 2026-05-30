@@ -17,12 +17,12 @@ export default function Header() {
 
   const navLinks = [
     { label: "NOSOTROS", path: "/nosotros", icon: (
-      <svg className="h-4.5 w-4.5 text-sercotec-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+      <svg className="h-4.5 w-4.5 text-current shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
         <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
       </svg>
     )},
     { label: "SERVICIOS", path: "/servicios", icon: (
-      <svg className="h-4.5 w-4.5 text-sercotec-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+      <svg className="h-4.5 w-4.5 text-current shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
         <path strokeLinecap="round" strokeLinejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
       </svg>
     )},
@@ -88,7 +88,12 @@ export default function Header() {
         {/* NavBar Escritorio */}
         <nav className="hidden md:flex items-center gap-5 lg:gap-7">
           {pathname !== "/" && (
-            <a href="/" className="flex items-center gap-1.5 text-xs lg:text-sm font-bold text-slate-600 transition-colors hover:text-sercotec-blue dark:text-slate-300 dark:hover:text-white">
+            <a href="/" className="group relative flex items-center gap-1.5 text-xs lg:text-sm font-bold text-slate-655 transition-all py-1.5 after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-sercotec-blue after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100 dark:text-slate-300 dark:hover:text-white dark:after:bg-blue-400">
+              <span className="group-hover:scale-115 group-hover:rotate-3 transition-transform duration-200 shrink-0">
+                <svg className="h-4.5 w-4.5 text-current shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              </span>
               <span>INICIO</span>
             </a>
           )}
@@ -99,13 +104,15 @@ export default function Header() {
               <a
                 key={link.path}
                 href={link.path}
-                className={`flex items-center gap-1.5 text-xs lg:text-sm font-bold transition-colors ${
+                className={`group relative flex items-center gap-1.5 text-xs lg:text-sm font-bold transition-all py-1.5 after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:w-full after:transition-transform after:duration-300 ${
                   active
-                    ? "text-sercotec-blue dark:text-white font-extrabold"
-                    : "text-slate-600 hover:text-sercotec-blue dark:text-slate-300 dark:hover:text-white"
+                    ? "text-sercotec-blue dark:text-white font-extrabold after:scale-x-100 after:origin-bottom-left after:bg-sercotec-blue dark:after:bg-blue-400"
+                    : "text-slate-600 hover:text-sercotec-blue dark:text-slate-300 dark:hover:text-white after:scale-x-0 after:origin-bottom-right hover:after:scale-x-100 hover:after:origin-bottom-left after:bg-sercotec-blue dark:after:bg-blue-400"
                 }`}
               >
-                {link.icon}
+                <span className="group-hover:scale-115 group-hover:rotate-6 transition-transform duration-200 shrink-0">
+                  {link.icon}
+                </span>
                 <span>{link.label}</span>
               </a>
             );
@@ -118,18 +125,20 @@ export default function Header() {
             onMouseLeave={() => setActualidadDropdownOpen(false)}
           >
             <button 
-              className={`flex items-center gap-1.5 text-xs lg:text-sm font-bold transition-colors cursor-pointer focus:outline-none ${
+              className={`group relative flex items-center gap-1.5 text-xs lg:text-sm font-bold transition-all py-1.5 after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:w-full after:transition-transform after:duration-300 cursor-pointer focus:outline-none ${
                 isActive("/noticias")
-                  ? "text-sercotec-blue dark:text-white font-extrabold"
-                  : "text-slate-600 hover:text-sercotec-blue dark:text-slate-300 dark:hover:text-white"
+                  ? "text-sercotec-blue dark:text-white font-extrabold after:scale-x-100 after:origin-bottom-left after:bg-sercotec-blue dark:after:bg-blue-400"
+                  : "text-slate-600 hover:text-sercotec-blue dark:text-slate-300 dark:hover:text-white after:scale-x-0 after:origin-bottom-right hover:after:scale-x-100 hover:after:origin-bottom-left after:bg-sercotec-blue dark:after:bg-blue-400"
               }`}
               onClick={() => setActualidadDropdownOpen(!actualidadDropdownOpen)}
               aria-expanded={actualidadDropdownOpen}
               aria-haspopup="true"
             >
-              <svg className="h-4.5 w-4.5 text-sercotec-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-              </svg>
+              <span className="group-hover:scale-115 group-hover:rotate-6 transition-transform duration-200 shrink-0">
+                <svg className="h-4.5 w-4.5 text-current shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                </svg>
+              </span>
               <span>ACTUALIDAD</span>
               <svg className={`h-3 w-3 text-slate-400 transition-transform ${actualidadDropdownOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
@@ -179,15 +188,17 @@ export default function Header() {
           {/* AGENDA */}
           <a
             href="/agenda"
-            className={`flex items-center gap-1.5 text-xs lg:text-sm font-bold transition-colors ${
+            className={`group relative flex items-center gap-1.5 text-xs lg:text-sm font-bold transition-all py-1.5 after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:w-full after:transition-transform after:duration-300 ${
               isActive("/agenda")
-                ? "text-sercotec-blue dark:text-white font-extrabold"
-                : "text-slate-600 hover:text-sercotec-blue dark:text-slate-300 dark:hover:text-white"
+                ? "text-sercotec-blue dark:text-white font-extrabold after:scale-x-100 after:origin-bottom-left after:bg-sercotec-blue dark:after:bg-blue-400"
+                : "text-slate-600 hover:text-sercotec-blue dark:text-slate-300 dark:hover:text-white after:scale-x-0 after:origin-bottom-right hover:after:scale-x-100 hover:after:origin-bottom-left after:bg-sercotec-blue dark:after:bg-blue-400"
             }`}
           >
-            <svg className="h-4.5 w-4.5 text-sercotec-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
+            <span className="group-hover:scale-115 group-hover:rotate-6 transition-transform duration-200 shrink-0">
+              <svg className="h-4.5 w-4.5 text-current shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </span>
             <span>AGENDA</span>
           </a>
 
@@ -196,11 +207,13 @@ export default function Header() {
             href="https://login.sercotec.cl/Login?d=eyJkZXN0aW5vRmx1am8iOiJodHRwczovL3NvbGljaXR1ZGVzLnNlcmNvdGVjLmNsL0NvbnN1bHRhV2ViL0luZGV4IiwiZGVzdGlub1BhcmFtcyI6WyIiXSwiZGVzdGlub1BhcmFtc1ZhbHVlIjpbIiJdLCJpZGZsdWpvIjoiNyIsInJlZGlyZWN0IjpudWxsLCJjZyI6bnVsbCwiZCI6bnVsbCwidG1wZmx1am8iOm51bGx9&tmpflujo=padre-template-2.html" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="flex items-center gap-1.5 text-xs lg:text-sm font-bold text-slate-600 transition-colors hover:text-sercotec-blue dark:text-slate-300 dark:hover:text-white"
+            className="group relative flex items-center gap-1.5 text-xs lg:text-sm font-bold text-slate-600 transition-all py-1.5 after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-sercotec-blue after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100 dark:text-slate-300 dark:hover:text-white dark:after:bg-blue-400"
           >
-            <svg className="h-4.5 w-4.5 text-sercotec-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
+            <span className="group-hover:scale-115 group-hover:rotate-6 transition-transform duration-200 shrink-0">
+              <svg className="h-4.5 w-4.5 text-current shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </span>
             <span>CONTÁCTANOS</span>
           </a>
         </nav>
